@@ -1,0 +1,21 @@
+{% extends "bookings/base.html" %}
+{% block title %}Sucesso | BarberFlow{% endblock %}
+{% block content %}
+<section class="success-screen">
+  <div class="success-badge">✓</div>
+  <p class="overline">Agendamento confirmado</p>
+  <h1>Horário reservado</h1>
+  <p class="tiny-copy">Seu agendamento foi confirmado e já aparece no sistema.</p>
+
+  <div class="receipt-card">
+    <h2>{{ appointment.service.name }}</h2>
+    <p>{{ appointment.barber.name }}</p>
+    <strong>{{ appointment.appointment_date }} às {{ appointment.appointment_time|time:"H:i" }}</strong>
+    <span>Pagamento: {{ appointment.get_payment_method_display }}</span>
+    <span>Status: {{ appointment.get_status_display }}</span>
+    <span>Total: R$ {{ appointment.total_price }}</span>
+  </div>
+
+  <a class="primary-button wide text-center" href="{% url 'services' %}">Novo agendamento</a>
+</section>
+{% endblock %}

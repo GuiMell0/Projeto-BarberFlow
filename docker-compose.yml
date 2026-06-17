@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: barberflow_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: barberflow
+      POSTGRES_USER: barberflow
+      POSTGRES_PASSWORD: barberflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  payment:
+    build: ./services/payment_service
+    container_name: barberflow_payment
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: payment-local-secret
+      DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+    ports:
+      - "8001:8000"
+    command: sh -c "python manage.py migrate && gunicorn core.wsgi:application --bind 0.0.0.0:8000"
+
+  notification:
+    build: ./services/notification_service
+    container_name: barberflow_notification
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: notification-local-secret
+      DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+    ports:
+      - "8002:8000"
+    command: sh -c "python manage.py migrate && gunicorn core.wsgi:application --bind 0.0.0.0:8000"
+
+  booking:
+    build: ./services/booking_service
+    container_name: barberflow_booking
+    restart: unless-stopped
+    depends_on:
+      - db
+      - payment
+      - notification
+    environment:
+      DJANGO_SECRET_KEY: booking-local-secret
+      DEBUG: "False"
+      ALLOWED_HOSTS: "localhost,127.0.0.1,0.0.0.0"
+      DATABASE_URL: "postgres://barberflow:barberflow@db:5432/barberflow"
+      PAYMENT_API_URL: "http://payment:8000/api/payments/process/"
+      NOTIFICATION_API_URL: "http://notification:8000/api/notifications/send/"
+      CSRF_TRUSTED_ORIGINS: "http://localhost:8000,http://127.0.0.1:8000"
+    ports:
+      - "8000:8000"
+    command: sh -c "python manage.py migrate && python manage.py seed_demo && python manage.py collectstatic --noinput && gunicorn core.wsgi:application --bind 0.0.0.0:8000"
+
+volumes:
+  postgres_data:

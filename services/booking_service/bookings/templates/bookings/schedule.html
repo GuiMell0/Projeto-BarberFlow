@@ -1,0 +1,78 @@
+{% extends "bookings/base.html" %}
+{% block title %}Agendar | BarberFlow{% endblock %}
+{% block content %}
+{% load static %}
+<header class="app-header compact dark">
+  <a class="back-link" href="{% url 'services' %}">‹</a>
+  <div>
+    <p class="overline">Agendar</p>
+    <h1>{{ service.name }}</h1>
+  </div>
+</header>
+
+<form method="post" class="content-card booking-form" id="booking-form">
+  {% csrf_token %}
+  <div class="selected-service-card">
+    <div class="service-icon large">
+      <img src="{% static service.icon %}" alt="{{ service.name }}">
+    </div>
+    <div>
+      <h2>{{ service.name }}</h2>
+      <p>{{ service.description }}</p>
+      <strong>R$ {{ service.price }}</strong>
+    </div>
+  </div>
+
+  <p class="section-label">Escolha o seu barbeiro</p>
+  <div class="barber-grid">
+    {% for barber in barbers %}
+      <button type="button" class="barber-option {% if forloop.first %}active{% endif %}" data-barber-id="{{ barber.id }}">
+        <span>{{ barber.avatar_initials }}</span>
+        <strong>{{ barber.name }}</strong>
+        <small>{{ barber.bio }}</small>
+      </button>
+    {% endfor %}
+  </div>
+  {{ form.barber_id }}
+
+  <label class="field-label" for="{{ form.appointment_date.id_for_label }}">Data</label>
+  {{ form.appointment_date }}
+
+  <p class="section-label">Escolha o seu horário</p>
+  <div class="time-grid">
+    {% for slot in time_slots %}
+      <button type="button" class="time-option {% if slot == '10:00' %}active{% endif %}" data-time="{{ slot }}">{{ slot }}</button>
+    {% endfor %}
+  </div>
+  {{ form.appointment_time }}
+
+  <label class="field-label" for="{{ form.payment_method.id_for_label }}">Pagamento</label>
+  {{ form.payment_method }}
+
+  <label class="field-label" for="{{ form.notes.id_for_label }}">Observações</label>
+  {{ form.notes }}
+
+  <button class="primary-button wide" type="submit">Continuar</button>
+</form>
+
+<script>
+  const barberInput = document.querySelector('#id_barber_id');
+  const timeInput = document.querySelector('#id_appointment_time');
+
+  document.querySelectorAll('.barber-option').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.barber-option').forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      barberInput.value = button.dataset.barberId;
+    });
+  });
+
+  document.querySelectorAll('.time-option').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.time-option').forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      timeInput.value = button.dataset.time;
+    });
+  });
+</script>
+{% endblock %}

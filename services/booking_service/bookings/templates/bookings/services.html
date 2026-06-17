@@ -1,0 +1,35 @@
+{% extends "bookings/base.html" %}
+{% block title %}Serviços | BarberFlow{% endblock %}
+{% block content %}
+{% load static %}
+<header class="app-header dark">
+  <div>
+    <span class="hamburger">☰</span>
+    <p class="overline">Bem Vindo</p>
+    <h1>{{ request.user.first_name|default:request.user.username }}</h1>
+    <span class="header-line"></span>
+  </div>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout-link logout-button" type="submit">Sair</button></form>
+</header>
+
+<section class="content-card flush-top">
+  <p class="section-label">Serviços</p>
+  <div class="service-list">
+    {% for service in services %}
+      <article class="service-row">
+        <div class="service-icon">
+          <img src="{% static service.icon %}" alt="{{ service.name }}">
+        </div>
+        <div class="service-info">
+          <h2>{{ service.name }}</h2>
+          <p>{{ service.description }}</p>
+          <span>{{ service.duration_minutes }} min · R$ {{ service.price }}</span>
+        </div>
+        <a class="row-action" href="{% url 'schedule_service' service.slug %}">→</a>
+      </article>
+    {% empty %}
+      <p>Nenhum serviço ativo cadastrado.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

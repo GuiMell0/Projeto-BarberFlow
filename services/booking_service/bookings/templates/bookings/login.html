@@ -1,0 +1,41 @@
+{% extends "bookings/base.html" %}
+{% block title %}Login | BarberFlow{% endblock %}
+{% block content %}
+{% load static %}
+<section class="login-screen">
+  <div class="brand-card">
+    <span class="mini-line"></span>
+    <p class="eyebrow">BarberFlow</p>
+    <h1>Site de Agendamentos</h1>
+    <div class="barber-illustration" aria-hidden="true">
+      <img src="{% static 'bookings/img/brand-illustration.png' %}" alt="Barber Illustration">
+    </div>
+  </div>
+
+  <form method="post" class="auth-panel">
+    {% csrf_token %}
+    <p class="tiny-copy">Entre com seu email e senha para escolher seu serviço e reservar seu horário.</p>
+
+    {% if form.non_field_errors %}
+      {% for error in form.non_field_errors %}
+        <p class="form-error">{{ error }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <label for="{{ form.username.id_for_label }}">Email</label>
+    {{ form.username }}
+    {% for error in form.username.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+    <label for="{{ form.password.id_for_label }}">Senha</label>
+    {{ form.password }}
+    {% for error in form.password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+
+    <button class="primary-button" type="submit">Entrar</button>
+
+    <p class="auth-switch">
+      Ainda não tem conta?
+      <a href="{% url 'register' %}">Criar cadastro</a>
+    </p>
+  </form>
+</section>
+{% endblock %}

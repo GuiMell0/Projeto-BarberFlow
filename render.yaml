@@ -1,0 +1,96 @@
+# Render Blueprint para o BarberFlow.
+# Use no Render em: New > Blueprint > selecione este repositório.
+# O arquivo assume que o repositório mantém a estrutura de monorepo com /services/*.
+
+services:
+  - type: web
+    name: barberflow-booking
+    runtime: python
+    plan: free
+    rootDir: services/booking_service
+    buildCommand: ./build.sh
+    startCommand: gunicorn core.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: barberflow-booking-db
+          property: connectionString
+      - key: PAYMENT_API_URL
+        value: "https://barberflow-payment.onrender.com/api/payments/process/"
+      - key: NOTIFICATION_API_URL
+        value: "https://barberflow-notification.onrender.com/api/notifications/send/"
+
+  - type: web
+    name: barberflow-payment
+    runtime: python
+    plan: free
+    rootDir: services/payment_service
+    buildCommand: ./build.sh
+    startCommand: gunicorn core.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: barberflow-payment-db
+          property: connectionString
+
+  - type: web
+    name: barberflow-notification
+    runtime: python
+    plan: free
+    rootDir: services/notification_service
+    buildCommand: ./build.sh
+    startCommand: gunicorn core.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://*.onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: barberflow-notification-db
+          property: connectionString
+
+databases:
+  - name: barberflow-booking-db
+    databaseName: barberflow_booking
+    user: barberflow_booking_user
+    plan: free
+
+  - name: barberflow-payment-db
+    databaseName: barberflow_payment
+    user: barberflow_payment_user
+    plan: free
+
+  - name: barberflow-notification-db
+    databaseName: barberflow_notification
+    user: barberflow_notification_user
+    plan: free

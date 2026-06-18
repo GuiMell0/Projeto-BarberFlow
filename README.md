@@ -383,7 +383,7 @@ O Django foi escolhido por permitir construir rapidamente uma aplicação web co
 ## 17. Estrutura geral
 
 ```txt
-barberflow_projeto_completo/
+barberflow/
 ├── docs/
 │   ├── ARQUITETURA.md
 │   ├── DEPLOY_RENDER.md

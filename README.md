@@ -1,6 +1,6 @@
 # BarberFlow — Sistema Web de Agendamento para Barbearias
 
-Projeto completo em **Python + Django**, com interface web responsiva mobile-first, arquitetura limpa, microsserviços, padrões de projeto, TDD, BDD, Docker e configuração para deploy no Render.
+Projeto completo em **Python + Django**, com interface web responsiva mobile-first, arquitetura limpa, microsserviços, padrões de projeto, TDD, BDD, Docker.
 
 > Tema: barbearia com agendamento online, escolha de serviço, seleção de barbeiro, horário e confirmação.
 

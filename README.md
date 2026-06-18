@@ -366,8 +366,6 @@ A documentação passo a passo está em:
 docs/DEPLOY_RENDER.md
 ```
 
-Depois do deploy, substitua este trecho pelo link real:
-
 ```txt
 Link publicado: https://barberflow-booking.onrender.com
 ```
@@ -401,9 +399,6 @@ barberflow/
 
 ---
 
-## Deploy no Render com `render.yaml`
-
-O projeto agora está pronto para deploy por Blueprint no Render usando o arquivo `render.yaml` na raiz do repositório.
 
 ### O que o Blueprint cria
 
@@ -427,18 +422,7 @@ render.yaml
 
 No Render, o `render.yaml` usa `rootDir` para entrar automaticamente na pasta correta de cada microsserviço antes de rodar os comandos. Assim, o Render não se perde com os vários `manage.py`.
 
-### Passo a passo para publicar
-
-1. Suba o projeto para um repositório no GitHub.
-2. Acesse o Render.
-3. Clique em **New +**.
-4. Escolha **Blueprint**.
-5. Conecte o repositório do projeto.
-6. Confirme que o Render detectou o arquivo `render.yaml` na raiz.
-7. Clique em **Apply/Deploy Blueprint**.
-8. Aguarde o build dos três serviços e dos bancos PostgreSQL.
-
-Quando terminar, o site principal ficará disponível em:
+Site principal ficará disponível em:
 
 ```txt
 https://barberflow-booking.onrender.com
@@ -470,20 +454,8 @@ python manage.py migrate --noinput
 O comando `seed_demo` cria dados iniciais no serviço principal. Depois do deploy, você pode entrar com:
 
 ```txt
-Email: admin@example.com
-Senha: admin123
+Email: guilherme@example.com
+Senha: berberflow123
 ```
 
 ou criar uma conta nova pela tela de cadastro.
-
-### Observação importante
-
-Os nomes dos serviços no `render.yaml` foram definidos como:
-
-```txt
-barberflow-booking
-barberflow-payment
-barberflow-notification
-```
-
-Se esses nomes já estiverem ocupados na sua conta Render, o Render pode criar URLs com sufixo. Se isso acontecer, atualize as variáveis `PAYMENT_API_URL` e `NOTIFICATION_API_URL` no serviço `barberflow-booking` para apontar para as URLs reais dos dois microsserviços.

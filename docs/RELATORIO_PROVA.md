@@ -66,7 +66,7 @@ docker compose up --build
 O arquivo `render.yaml` configura os serviços para deploy no Render. Após publicar, o link do sistema deve ser inserido abaixo:
 
 ```txt
-Link publicado: COLE_AQUI_O_LINK_DO_RENDER
+Link publicado: https://barberflow-booking.onrender.com/login/
 ```
 
 ## Justificativa técnica
